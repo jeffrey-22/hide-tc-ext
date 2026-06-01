@@ -2,10 +2,7 @@ import OptionsSync from 'webext-options-sync';
 
 const optionsStorage = new OptionsSync({
 	defaults: {
-		colorRed: 244,
-		colorGreen: 67,
-		colorBlue: 54,
-		text: 'Set a text!',
+		enabled: true,
 	},
 	migrations: [
 		OptionsSync.migrations.removeUnused,

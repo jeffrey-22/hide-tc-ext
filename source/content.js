@@ -4,8 +4,8 @@ console.log('💈 Content script loaded for', chrome.runtime.getManifest().name)
 
 async function init() {
 	const options = await optionsStorage.getAll();
-	const color = `rgb(${options.colorRed}, ${options.colorGreen},${options.colorBlue})`;
-	const text = options.text;
+	const color = `rgb(123, 125, 54)`;
+	const text = "HII";
 	const notice = document.createElement('div');
 	notice.innerHTML = text;
 	document.body.prepend(notice);

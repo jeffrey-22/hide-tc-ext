@@ -1,66 +1,61 @@
 html {
-	min-width: 550px;
-	overflow-x: hidden; /* Required to hide horizontal scroll on Firefox */
+	min-width: 300px;
+	font-family: sans-serif;
 }
 
-/* For use with screen readers */
-.sr-only {
-	display: none;
+/* Container */
+.options-container {
+	padding: 1rem;
 }
 
-/* Hide spinbox for number inputs */
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-	-webkit-appearance: none;
-	margin: 0;
-}
-
-input[type='number'] {
-	-moz-appearance: textfield;
-}
-
-input[type='number'],
-input[type='text'] {
-	padding: 0.25rem 0.375rem;
-}
-
-.color-picker {
+/* Toggle wrapper */
+.toggle {
 	display: flex;
-}
-
-.color-inputs {
-	flex: 1;
-}
-
-.color-input {
-	display: flex;
-	padding: 0.25rem;
 	align-items: center;
+	gap: 0.75rem;
+	font-size: 14px;
 }
 
-.color-input input[type='range'] {
-	flex: 1;
-	margin: 0 0.5rem;
-}
-
-.color-input input[type='number'] {
-	width: calc(3ch + 1rem);
-}
-
-.color-output {
-	width: 86px;
-	height: 86px;
-	margin: 0.5rem;
-}
-
-/* Firefox only */
-.only-firefox {
+/* Hide default checkbox */
+.toggle input {
 	display: none;
 }
 
-/* stylelint-disable-next-line  at-rule-no-vendor-prefix */
-@-moz-document url-prefix('') {
-	.only-firefox {
-		display: block;
-	}
+/* Slider background */
+.slider {
+	width: 42px;
+	height: 22px;
+	background: #ccc;
+	border-radius: 999px;
+	position: relative;
+	transition: background 0.2s ease;
+	cursor: pointer;
+}
+
+/* Knob */
+.slider::before {
+	content: "";
+	position: absolute;
+	width: 18px;
+	height: 18px;
+	left: 2px;
+	top: 2px;
+	background: white;
+	border-radius: 50%;
+	transition: transform 0.2s ease;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* Checked state */
+.toggle input:checked + .slider {
+	background: #4caf50;
+}
+
+.toggle input:checked + .slider::before {
+	transform: translateX(20px);
+}
+
+/* Label text */
+.label-text {
+	user-select: none;
 }

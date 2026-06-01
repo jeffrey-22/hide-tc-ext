@@ -1,28 +1,18 @@
-// eslint-disable-next-line import/no-unassigned-import
 import 'webext-base-css';
 import './options.css';
 import optionsStorage from './options-storage.js';
 
-const rangeInputs = [...document.querySelectorAll('input[type="range"][name^="color"]')];
-const numberInputs = [...document.querySelectorAll('input[type="number"][name^="color"]')];
-const output = document.querySelector('.color-output');
-
-function updateOutputColor() {
-	output.style.backgroundColor = `rgb(${rangeInputs[0].value}, ${rangeInputs[1].value}, ${rangeInputs[2].value})`;
-}
-
-function updateInputField(event) {
-	numberInputs[rangeInputs.indexOf(event.currentTarget)].value = event.currentTarget.value;
-}
-
-for (const input of rangeInputs) {
-	input.addEventListener('input', updateOutputColor);
-	input.addEventListener('input', updateInputField);
-}
+const form = document.querySelector('#options-form');
+const checkbox = document.querySelector('input[name="enabled"]');
 
 async function init() {
+	// Load saved state into form
 	await optionsStorage.syncForm('#options-form');
-	updateOutputColor();
 }
+
+// Save immediately when toggled (optional but typical UX)
+checkbox.addEventListener('change', async () => {
+	await optionsStorage.set({ enabled: checkbox.checked });
+});
 
 init();
